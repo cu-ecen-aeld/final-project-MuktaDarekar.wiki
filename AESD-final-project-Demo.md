@@ -14,7 +14,9 @@ This page provides an overview of Mukta's contribution to the AESD Final Project
 [Mukta Darekar AESD final project Demo](https://youtu.be/BBmAhyptJMM)
 
 ## This video demonstrates:
-* Hardware setup used along with respective software requirements
+* Explains about Hardware setup used along with respective software requirements
+* Explains Raspberry-Pi 4 usage and Yocto image build for it
+* Explains about Camera used (Logitech C270) and addition of required packages and code written for the same
 * Socket communication establishment with client device
 * Capturing and compressing of image on the basis of command received from client
 * Above mentioned system flow in operation
@@ -22,8 +24,16 @@ This page provides an overview of Mukta's contribution to the AESD Final Project
 
 # Challenges
 My most difficult challenge when implementing this project were:
-* 
+* Getting camera working with Raspbery Pi on Yocto build system.
+* Writing code as to capture single image only when called and turning ON camera device for that.
+* Writing code for sending image over socket communication and establishing successful communication with client. 
+* Major challenge was to start aesdsocket.c in init script itself, so on power on aesdsocket program will start on its own. Tried a lot, but unable to achieve it. 
 
 # Lessons Learned
 The most important topics I learned from this project were:
-*
+* For interfacing Camera on Raspberry Pi - I learned about different support packages that I need to add in Yocto image through various online resourses.
+* For working on images on Yocto build - I learned about various applications available in openembbeded library that I can make use of, for example, imagemagick, fbv, fbgrab, ffmpeg, gstremer, etc.
+* Learned that while adding above packages some of them require commercial license support to be added into yocto image.
+* Even though already covered in assignment, I learned actual use and benefits of using exec() or system() functions which can call any program or script that I need in my code. I used this to get my capture code working on reception of capture command from client. Also to compress image using mogrify within my socket communication code.
+* Vishnu and I both learned that syslog can be a life saver when debugging socket communication. So need to provide at each step where code might get stuck or give unexpected results.
+* Working on Yocto build system at start felt like a big challenge. Faced lot of blockages while building first image. To understand how to add any new code or package. But now it seems more easier to add new layers once understood the way to implement it.
